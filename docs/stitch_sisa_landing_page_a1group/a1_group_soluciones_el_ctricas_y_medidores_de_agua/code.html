@@ -1,0 +1,935 @@
+<!DOCTYPE html>
+
+<html class="scroll-smooth" lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>A1 Group | Soluciones Eléctricas y Medidores de Agua</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,400&amp;family=Inter:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            primary: "#0f98d5",
+            "primary-dark": "#00628c",
+            "primary-hover": "#0c80b5",
+            "primary-container": "#e0f2fe",
+            "secondary": "#1c6390",
+            "background-light": "#f8f9ff",
+            "background-dark": "#0b1320",
+            "card-light": "#ffffff",
+            "card-dark": "#111f35"
+          },
+          fontFamily: {
+            sans: ["Montserrat", "sans-serif"],
+            body: ["Inter", "sans-serif"]
+          }
+        }
+      }
+    };
+  </script>
+<style>
+    .glass-nav {
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+  </style>
+</head>
+<body class="font-sans bg-background-light dark:bg-background-dark text-slate-800 dark:text-slate-100 transition-colors duration-300 antialiased selection:bg-primary selection:text-white">
+<!-- 1. TOP BAR -->
+<div class="bg-[#0b1c30] text-slate-200 text-xs py-2 px-4 sm:px-8 border-b border-slate-700/60">
+<div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3 font-medium">
+<div class="flex items-center gap-6">
+<a class="hover:text-primary transition-colors flex items-center gap-1.5" href="tel:+58424833087">
+<span>📞</span> +58 424833087
+        </a>
+<a class="hover:text-primary transition-colors flex items-center gap-1.5" href="mailto:a1groupca1@gmail.com">
+<span>✉</span> a1groupca1@gmail.com
+        </a>
+</div>
+<div class="flex items-center gap-4 text-slate-300">
+<span class="flex items-center gap-1"><span>🚚</span> Envíos a todo el país</span>
+<span class="text-slate-600">|</span>
+<span class="flex items-center gap-1"><span>🔒</span> Compra segura</span>
+</div>
+</div>
+</div>
+<!-- 2. NAVEGACIÓN / HEADER -->
+<header class="sticky top-0 z-50 glass-nav bg-white/90 dark:bg-[#0b1320]/90 border-b border-slate-200/80 dark:border-slate-800/80 transition-all duration-300">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+<a class="flex items-center gap-3 group" href="#inicio">
+<img alt="A1 Group Gerencia de Inmuebles" class="h-11 sm:h-12 w-auto object-contain transition-transform duration-300 group-hover:scale-105" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBNYbY3wrm6kv4X1PfsD5vgbC1OhCAkGVrutNaKdLpe3ALCR1tDzhAEgYEFwLvrngqrfYWHSw04YVlDyEKOxY8NDyvGQrEWiN96kvgIGDlbikmNOp4hlicxX3RSKzSe2fUFhLuvBAzjwE8oI9_KjyoPoXbdzHtZ3OFNqVYAlRnSk-eazOOU1zkZq02_IDBiH751MVqXNtz3fpJ4AGAXMgGpZ1k0tgn81XW9cM2pRcKIS9WMWrZgYOUXWvurC-G1bDWDHr0"/>
+</a>
+<nav class="hidden lg:flex items-center gap-7 text-sm font-semibold tracking-wide text-slate-700 dark:text-slate-200">
+<a class="text-primary font-bold hover:text-primary-dark transition-colors" href="#inicio">Inicio</a>
+<a class="hover:text-primary transition-colors" href="#catalogo">Productos</a>
+<a class="hover:text-primary transition-colors" href="#soluciones-electricas">Soluciones eléctricas</a>
+<a class="hover:text-primary transition-colors" href="#nosotros-info">Nosotros</a>
+<a class="hover:text-primary transition-colors" href="#estimador">Estimador</a>
+<a class="hover:text-primary transition-colors" href="#cotizacion">Cotización</a>
+<a class="hover:text-primary transition-colors" href="#contacto-info">Contacto</a>
+</nav>
+<div class="flex items-center gap-3">
+<button aria-label="Cambiar tema" class="p-2.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-amber-400 hover:ring-2 hover:ring-primary/40 transition-all" id="theme-toggle">
+<span class="material-symbols-outlined text-xl block dark:hidden">dark_mode</span>
+<span class="material-symbols-outlined text-xl hidden dark:block">light_mode</span>
+</button>
+<a class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-200 font-bold text-sm hover:bg-slate-100 dark:hover:bg-slate-800 transition-all" href="#cotizacion">
+<span class="material-symbols-outlined text-lg">person</span>
+<span>Iniciar sesión</span>
+</a>
+<a class="inline-flex items-center justify-center px-5 py-2.5 rounded-xl bg-primary text-white font-bold text-sm shadow-lg shadow-primary/25 hover:bg-primary-hover active:scale-95 transition-all" href="#cotizacion">
+          Cotizar Ahora
+        </a>
+</div>
+</div>
+</header>
+<!-- 3. HERO PRINCIPAL -->
+<section class="relative min-h-[560px] flex items-center overflow-hidden py-16 bg-gradient-to-br from-[#041d33] via-[#093254] to-[#005177] text-white" id="inicio">
+<div class="absolute inset-0 z-0 opacity-15">
+<svg class="w-full h-full" preserveaspectratio="none" viewbox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+<path d="M0,0 L100,100 M20,0 L100,80 M0,20 L80,100 M40,0 L100,60 M0,40 L60,100" fill="none" stroke="rgba(255,255,255,0.4)" stroke-width="0.5"></path>
+</svg>
+</div>
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 w-full">
+<div class="max-w-2xl">
+<div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/20 border border-primary/40 text-cyan-300 text-xs font-black tracking-widest uppercase mb-6">
+<span class="w-2 h-2 rounded-full bg-cyan-400 animate-pulse"></span>
+          A1 GROUP
+        </div>
+<h1 class="text-3xl sm:text-5xl lg:text-5xl font-black text-white tracking-tight leading-tight mb-5">
+          Soluciones eléctricas y <span class="text-primary underline decoration-primary/40 decoration-4">medidores de agua</span>
+</h1>
+<p class="text-slate-200 text-base sm:text-lg font-body leading-relaxed mb-8 max-w-xl">
+          Equipos confiables para proyectos residenciales, comerciales e industriales, con asesoría personalizada y soluciones de calidad.
+        </p>
+<div class="flex flex-wrap items-center gap-4">
+<a class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-primary text-white font-bold text-sm sm:text-base shadow-xl shadow-cyan-500/20 hover:bg-primary-hover hover:scale-[1.02] active:scale-95 transition-all" href="#cotizacion">
+<span>Solicita tu cotización</span>
+<span class="material-symbols-outlined text-lg">arrow_forward</span>
+</a>
+<a class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl border-2 border-white/60 text-white hover:bg-white/10 hover:border-white font-bold text-sm sm:text-base transition-all" href="#catalogo">
+<span>Ver productos</span>
+</a>
+</div>
+</div>
+</div>
+</section>
+<!-- 4. SECCIÓN 2 CATEGORÍAS PRINCIPALES -->
+<section class="py-12 -mt-10 relative z-20">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<!-- Tarjeta 1: Medidores de Agua -->
+<div class="bg-white dark:bg-card-dark rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-xl p-8 flex flex-col justify-between hover:border-primary/50 transition-all group">
+<div>
+<div class="w-14 h-14 rounded-2xl bg-cyan-50 dark:bg-cyan-950/40 text-primary flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-3xl">water_drop</span>
+</div>
+<div class="flex items-center gap-2 mb-2">
+<span class="text-xs font-bold uppercase tracking-wider text-primary">Tecnología y precisión</span>
+</div>
+<h3 class="text-2xl font-black text-slate-900 dark:text-white mb-3">Medidores de Agua</h3>
+<p class="text-slate-600 dark:text-slate-300 text-sm font-body leading-relaxed mb-4">
+              Controla el consumo con equipos de precisión y calidad.
+            </p>
+<ul class="space-y-1.5 text-xs sm:text-sm font-semibold text-slate-700 dark:text-slate-300 mb-6">
+<li class="flex items-center gap-2">
+<span class="w-1.5 h-1.5 rounded-full bg-primary"></span> Residencial, comercial e industrial
+              </li>
+<li class="flex items-center gap-2">
+<span class="w-1.5 h-1.5 rounded-full bg-primary"></span> Modelos prepago y mecánicos de alta exactitud
+              </li>
+</ul>
+</div>
+<div>
+<a class="inline-flex items-center gap-2 font-bold text-primary hover:text-primary-dark text-sm group-hover:translate-x-1 transition-all" href="#catalogo">
+<span>Ver productos</span>
+<span class="material-symbols-outlined text-base">arrow_forward</span>
+</a>
+</div>
+</div>
+<!-- Tarjeta 2: Soluciones Eléctricas -->
+<div class="bg-white dark:bg-card-dark rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-xl p-8 flex flex-col justify-between hover:border-primary/50 transition-all group">
+<div>
+<div class="w-14 h-14 rounded-2xl bg-amber-50 dark:bg-amber-950/30 text-amber-500 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-3xl">bolt</span>
+</div>
+<div class="flex items-center gap-2 mb-2">
+<span class="text-xs font-bold uppercase tracking-wider text-amber-500">Respaldo continuo</span>
+</div>
+<h3 class="text-2xl font-black text-slate-900 dark:text-white mb-3">Soluciones Eléctricas</h3>
+<p class="text-slate-600 dark:text-slate-300 text-sm font-body leading-relaxed mb-4">
+              Respaldo, protección y distribución de energía para cada proyecto.
+            </p>
+<ul class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs sm:text-sm font-semibold text-slate-700 dark:text-slate-300 mb-6">
+<li class="flex items-center gap-2">
+<span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span> Generadores y plantas eléctricas
+              </li>
+<li class="flex items-center gap-2">
+<span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span> Sistemas inverter
+              </li>
+<li class="flex items-center gap-2">
+<span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span> Breakers y transfer
+              </li>
+<li class="flex items-center gap-2">
+<span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span> Cableado y accesorios eléctricos
+              </li>
+</ul>
+</div>
+<div>
+<a class="inline-flex items-center gap-2 font-bold text-amber-600 dark:text-amber-400 hover:text-amber-700 text-sm group-hover:translate-x-1 transition-all" href="#soluciones-electricas">
+<span>Ver soluciones</span>
+<span class="material-symbols-outlined text-base">arrow_forward</span>
+</a>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- 5. SECCIÓN SOLUCIONES ELÉCTRICAS -->
+<section class="py-16 bg-slate-50 dark:bg-slate-900/40 border-y border-slate-200/80 dark:border-slate-800" id="soluciones-electricas">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="text-center max-w-3xl mx-auto mb-12">
+<span class="inline-block px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-primary/10 text-primary mb-3">
+          Energía y protección
+        </span>
+<h2 class="text-3xl sm:text-4xl font-black text-slate-900 dark:text-white tracking-tight leading-tight">
+          Soluciones eléctricas
+        </h2>
+<p class="mt-4 text-base sm:text-lg text-slate-600 dark:text-slate-300 font-body leading-relaxed">
+          Encuentra equipos confiables para respaldo, distribución y protección eléctrica en proyectos residenciales, comerciales e industriales.
+        </p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+<!-- 1: Generadores -->
+<div class="bg-white dark:bg-card-dark p-6 rounded-2xl border border-slate-200/80 dark:border-slate-800 hover:shadow-lg hover:border-primary/40 transition-all flex flex-col justify-between">
+<div>
+<div class="w-12 h-12 rounded-xl bg-blue-50 dark:bg-blue-950/40 text-primary flex items-center justify-center mb-5">
+<span class="material-symbols-outlined text-2xl">electric_bolt</span>
+</div>
+<h3 class="text-lg font-bold text-slate-900 dark:text-white mb-2">Generadores eléctricos</h3>
+<p class="text-sm text-slate-600 dark:text-slate-300 font-body leading-relaxed">
+              Respaldo de energía portátil para hogares, comercios y proyectos.
+            </p>
+</div>
+<div class="mt-6 pt-4 border-t border-slate-100 dark:border-slate-800">
+<a class="text-xs font-bold text-primary hover:underline flex items-center gap-1" href="#cotizacion">Cotizar equipo <span class="material-symbols-outlined text-sm">arrow_forward</span></a>
+</div>
+</div>
+<!-- 2: Plantas eléctricas -->
+<div class="bg-white dark:bg-card-dark p-6 rounded-2xl border border-slate-200/80 dark:border-slate-800 hover:shadow-lg hover:border-primary/40 transition-all flex flex-col justify-between">
+<div>
+<div class="w-12 h-12 rounded-xl bg-blue-50 dark:bg-blue-950/40 text-primary flex items-center justify-center mb-5">
+<span class="material-symbols-outlined text-2xl">factory</span>
+</div>
+<h3 class="text-lg font-bold text-slate-900 dark:text-white mb-2">Plantas eléctricas</h3>
+<p class="text-sm text-slate-600 dark:text-slate-300 font-body leading-relaxed">
+              Sistemas de respaldo para mantener tus operaciones activas.
+            </p>
+</div>
+<div class="mt-6 pt-4 border-t border-slate-100 dark:border-slate-800">
+<a class="text-xs font-bold text-primary hover:underline flex items-center gap-1" href="#cotizacion">Cotizar planta <span class="material-symbols-outlined text-sm">arrow_forward</span></a>
+</div>
+</div>
+<!-- 3: Sistemas inverter -->
+<div class="bg-white dark:bg-card-dark p-6 rounded-2xl border border-slate-200/80 dark:border-slate-800 hover:shadow-lg hover:border-primary/40 transition-all flex flex-col justify-between">
+<div>
+<div class="w-12 h-12 rounded-xl bg-blue-50 dark:bg-blue-950/40 text-primary flex items-center justify-center mb-5">
+<span class="material-symbols-outlined text-2xl">solar_power</span>
+</div>
+<h3 class="text-lg font-bold text-slate-900 dark:text-white mb-2">Sistemas inverter</h3>
+<p class="text-sm text-slate-600 dark:text-slate-300 font-body leading-relaxed">
+              Soluciones eficientes para administrar y proteger el consumo eléctrico.
+            </p>
+</div>
+<div class="mt-6 pt-4 border-t border-slate-100 dark:border-slate-800">
+<a class="text-xs font-bold text-primary hover:underline flex items-center gap-1" href="#cotizacion">Ver sistemas <span class="material-symbols-outlined text-sm">arrow_forward</span></a>
+</div>
+</div>
+<!-- 4: Breakers -->
+<div class="bg-white dark:bg-card-dark p-6 rounded-2xl border border-slate-200/80 dark:border-slate-800 hover:shadow-lg hover:border-primary/40 transition-all flex flex-col justify-between">
+<div>
+<div class="w-12 h-12 rounded-xl bg-blue-50 dark:bg-blue-950/40 text-primary flex items-center justify-center mb-5">
+<span class="material-symbols-outlined text-2xl">toggle_on</span>
+</div>
+<h3 class="text-lg font-bold text-slate-900 dark:text-white mb-2">Breakers</h3>
+<p class="text-sm text-slate-600 dark:text-slate-300 font-body leading-relaxed">
+              Protección contra sobrecargas y cortocircuitos en tus instalaciones.
+            </p>
+</div>
+<div class="mt-6 pt-4 border-t border-slate-100 dark:border-slate-800">
+<a class="text-xs font-bold text-primary hover:underline flex items-center gap-1" href="#cotizacion">Consultar catálogo <span class="material-symbols-outlined text-sm">arrow_forward</span></a>
+</div>
+</div>
+<!-- 5: Transfer -->
+<div class="bg-white dark:bg-card-dark p-6 rounded-2xl border border-slate-200/80 dark:border-slate-800 hover:shadow-lg hover:border-primary/40 transition-all flex flex-col justify-between">
+<div>
+<div class="w-12 h-12 rounded-xl bg-blue-50 dark:bg-blue-950/40 text-primary flex items-center justify-center mb-5">
+<span class="material-symbols-outlined text-2xl">sync_alt</span>
+</div>
+<h3 class="text-lg font-bold text-slate-900 dark:text-white mb-2">Transfer</h3>
+<p class="text-sm text-slate-600 dark:text-slate-300 font-body leading-relaxed">
+              Transferencia segura entre la red eléctrica y tu sistema de respaldo.
+            </p>
+</div>
+<div class="mt-6 pt-4 border-t border-slate-100 dark:border-slate-800">
+<a class="text-xs font-bold text-primary hover:underline flex items-center gap-1" href="#cotizacion">Ver modelos <span class="material-symbols-outlined text-sm">arrow_forward</span></a>
+</div>
+</div>
+<!-- 6: Cableado eléctrico -->
+<div class="bg-white dark:bg-card-dark p-6 rounded-2xl border border-slate-200/80 dark:border-slate-800 hover:shadow-lg hover:border-primary/40 transition-all flex flex-col justify-between">
+<div>
+<div class="w-12 h-12 rounded-xl bg-blue-50 dark:bg-blue-950/40 text-primary flex items-center justify-center mb-5">
+<span class="material-symbols-outlined text-2xl">cable</span>
+</div>
+<h3 class="text-lg font-bold text-slate-900 dark:text-white mb-2">Cableado eléctrico</h3>
+<p class="text-sm text-slate-600 dark:text-slate-300 font-body leading-relaxed">
+              Cables y accesorios para instalaciones seguras y profesionales.
+            </p>
+</div>
+<div class="mt-6 pt-4 border-t border-slate-100 dark:border-slate-800">
+<a class="text-xs font-bold text-primary hover:underline flex items-center gap-1" href="#cotizacion">Ver calibres <span class="material-symbols-outlined text-sm">arrow_forward</span></a>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- 6. SECCIÓN ¿POR QUÉ ELEGIR A1 GROUP? (BENEFICIOS) -->
+<section class="py-14 bg-white dark:bg-card-dark" id="nosotros-info">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="text-center max-w-3xl mx-auto mb-12">
+<h2 class="text-2xl sm:text-3xl font-black text-slate-900 dark:text-white tracking-tight">
+          ¿Por qué elegir A1 Group?
+        </h2>
+<p class="mt-2 text-sm text-slate-600 dark:text-slate-300">Confianza, ingeniería y servicio garantizado para tu inmueble</p>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+<div class="p-6 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/70 dark:border-slate-700/60 flex flex-col items-center text-center">
+<div class="text-4xl mb-4">🚚</div>
+<h4 class="font-bold text-base text-slate-900 dark:text-white mb-2">Envíos a todo el país</h4>
+<p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed font-body">Recibe tus productos donde los necesites con entregas ágiles y rastreo continuo.</p>
+</div>
+<div class="p-6 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/70 dark:border-slate-700/60 flex flex-col items-center text-center">
+<div class="text-4xl mb-4">🛡️</div>
+<h4 class="font-bold text-base text-slate-900 dark:text-white mb-2">Productos de calidad</h4>
+<p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed font-body">Trabajamos con marcas reconocidas y estándares normativos internacionales.</p>
+</div>
+<div class="p-6 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/70 dark:border-slate-700/60 flex flex-col items-center text-center">
+<div class="text-4xl mb-4">👨‍🔧</div>
+<h4 class="font-bold text-base text-slate-900 dark:text-white mb-2">Asesoría personalizada</h4>
+<p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed font-body">Te ayudamos a elegir la mejor solución adaptada al tamaño y requerimientos de tu proyecto.</p>
+</div>
+<div class="p-6 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/70 dark:border-slate-700/60 flex flex-col items-center text-center">
+<div class="text-4xl mb-4">💳</div>
+<h4 class="font-bold text-base text-slate-900 dark:text-white mb-2">Pagos seguros</h4>
+<p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed font-body">Compra de forma sencilla y protegida con múltiples métodos de pago fiables.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- 7. CATÁLOGO DE PRODUCTOS DESTACADOS -->
+<section class="py-16 bg-slate-50 dark:bg-slate-900/50 border-t border-slate-200/80 dark:border-slate-800" id="catalogo">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="flex flex-col md:flex-row md:items-end justify-between mb-8 gap-4">
+<div>
+<span class="inline-block px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-primary/10 text-primary mb-2">Catálogo disponible</span>
+<h2 class="text-3xl font-black text-slate-900 dark:text-white tracking-tight">Productos Destacados</h2>
+<p class="text-sm text-slate-600 dark:text-slate-300 mt-1 font-body">Equipos en inventario listos para despacho inmediato e instalación</p>
+</div>
+<div class="flex items-center gap-3">
+<button class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-card-dark text-slate-700 dark:text-slate-200 text-xs font-bold shadow-sm hover:border-primary transition-all" onclick="alert('Acceso al Panel de Administración de Productos de A1 Group');">
+<span class="material-symbols-outlined text-base text-primary">settings</span>
+<span>⚙ Administrar productos</span>
+</button>
+</div>
+</div>
+<!-- Buscador y Filtros -->
+<div class="bg-white dark:bg-card-dark p-4 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-sm mb-8 space-y-4">
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3.5 top-3 text-slate-400">search</span>
+<input class="w-full pl-11 pr-4 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 text-sm focus:ring-2 focus:ring-primary focus:border-transparent" placeholder="Buscar productos por nombre, especificación o marca..." type="text"/>
+</div>
+<div class="flex flex-wrap items-center gap-2 text-xs font-semibold">
+<button class="px-3.5 py-2 rounded-lg bg-primary text-white shadow-sm">Todos los productos</button>
+<button class="px-3.5 py-2 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-primary/10 hover:text-primary transition-all">Medidores de agua</button>
+<button class="px-3.5 py-2 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-primary/10 hover:text-primary transition-all">Generadores eléctricos</button>
+<button class="px-3.5 py-2 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-primary/10 hover:text-primary transition-all">Plantas eléctricas</button>
+<button class="px-3.5 py-2 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-primary/10 hover:text-primary transition-all">Sistemas inverter</button>
+<button class="px-3.5 py-2 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-primary/10 hover:text-primary transition-all">Breakers</button>
+<button class="px-3.5 py-2 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-primary/10 hover:text-primary transition-all">Transfer breakers</button>
+<button class="px-3.5 py-2 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-primary/10 hover:text-primary transition-all">Cableado eléctrico</button>
+</div>
+</div>
+<!-- Grid de 9 Productos -->
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+<!-- P1 -->
+<div class="bg-white dark:bg-card-dark rounded-2xl border border-slate-200/80 dark:border-slate-800 overflow-hidden shadow-sm hover:shadow-xl hover:border-primary/40 transition-all flex flex-col justify-between">
+<div class="p-6">
+<div class="flex items-center justify-between gap-2 mb-3">
+<span class="px-2.5 py-1 rounded-full text-xs font-bold bg-cyan-50 dark:bg-cyan-950/40 text-primary">Medidores de agua</span>
+<span class="text-xs font-semibold text-emerald-600 bg-emerald-50 dark:bg-emerald-950/40 px-2 py-0.5 rounded">En stock</span>
+</div>
+<h3 class="text-lg font-bold text-slate-900 dark:text-white mb-1">Medidor de Agua Contador 1/2"</h3>
+<p class="text-xs text-slate-500 dark:text-slate-400 font-body mb-4 leading-relaxed">Cuerpo de bronce con alta precisión metrológica para residencias.</p>
+<div class="text-2xl font-black text-slate-900 dark:text-white mb-2">$45.00 <span class="text-xs font-normal text-slate-500">USD</span></div>
+<p class="text-[11px] text-slate-400">Aprox. 1,650 MXN / Facturación disponible</p>
+</div>
+<div class="p-6 pt-0">
+<button class="w-full py-2.5 rounded-xl bg-primary hover:bg-primary-hover text-white text-xs font-bold shadow-md shadow-primary/20 transition-all flex items-center justify-center gap-1.5" onclick="alert('Producto agregado al carrito de cotización');">
+<span class="material-symbols-outlined text-base">shopping_cart</span>
+<span>Agregar al carrito</span>
+</button>
+</div>
+</div>
+<!-- P2 -->
+<div class="bg-white dark:bg-card-dark rounded-2xl border border-slate-200/80 dark:border-slate-800 overflow-hidden shadow-sm hover:shadow-xl hover:border-primary/40 transition-all flex flex-col justify-between">
+<div class="p-6">
+<div class="flex items-center justify-between gap-2 mb-3">
+<span class="px-2.5 py-1 rounded-full text-xs font-bold bg-cyan-50 dark:bg-cyan-950/40 text-primary">Medidores de agua</span>
+<span class="text-xs font-semibold text-emerald-600 bg-emerald-50 dark:bg-emerald-950/40 px-2 py-0.5 rounded">En stock</span>
+</div>
+<h3 class="text-lg font-bold text-slate-900 dark:text-white mb-1">Medidor de Agua 3/4"</h3>
+<p class="text-xs text-slate-500 dark:text-slate-400 font-body mb-4 leading-relaxed">Ideal para áreas comerciales medianas y quintas residenciales.</p>
+<div class="text-2xl font-black text-slate-900 dark:text-white mb-2">$65.00 <span class="text-xs font-normal text-slate-500">USD</span></div>
+<p class="text-[11px] text-slate-400">Aprox. 2,390 MXN / Salida para lectura remota</p>
+</div>
+<div class="p-6 pt-0">
+<button class="w-full py-2.5 rounded-xl bg-primary hover:bg-primary-hover text-white text-xs font-bold shadow-md shadow-primary/20 transition-all flex items-center justify-center gap-1.5" onclick="alert('Producto agregado al carrito de cotización');">
+<span class="material-symbols-outlined text-base">shopping_cart</span>
+<span>Agregar al carrito</span>
+</button>
+</div>
+</div>
+<!-- P3 -->
+<div class="bg-white dark:bg-card-dark rounded-2xl border border-slate-200/80 dark:border-slate-800 overflow-hidden shadow-sm hover:shadow-xl hover:border-primary/40 transition-all flex flex-col justify-between">
+<div class="p-6">
+<div class="flex items-center justify-between gap-2 mb-3">
+<span class="px-2.5 py-1 rounded-full text-xs font-bold bg-cyan-50 dark:bg-cyan-950/40 text-primary">Medidores de agua</span>
+<span class="text-xs font-semibold text-emerald-600 bg-emerald-50 dark:bg-emerald-950/40 px-2 py-0.5 rounded">En stock</span>
+</div>
+<h3 class="text-lg font-bold text-slate-900 dark:text-white mb-1">Medidor de Agua 1" de Alto Flujo</h3>
+<p class="text-xs text-slate-500 dark:text-slate-400 font-body mb-4 leading-relaxed">Medición continua para acometidas generales de edificios.</p>
+<div class="text-2xl font-black text-slate-900 dark:text-white mb-2">$110.00 <span class="text-xs font-normal text-slate-500">USD</span></div>
+<p class="text-[11px] text-slate-400">Aprox. 4,050 MXN / Rango de alta presión</p>
+</div>
+<div class="p-6 pt-0">
+<button class="w-full py-2.5 rounded-xl bg-primary hover:bg-primary-hover text-white text-xs font-bold shadow-md shadow-primary/20 transition-all flex items-center justify-center gap-1.5" onclick="alert('Producto agregado al carrito de cotización');">
+<span class="material-symbols-outlined text-base">shopping_cart</span>
+<span>Agregar al carrito</span>
+</button>
+</div>
+</div>
+<!-- P4 -->
+<div class="bg-white dark:bg-card-dark rounded-2xl border border-slate-200/80 dark:border-slate-800 overflow-hidden shadow-sm hover:shadow-xl hover:border-primary/40 transition-all flex flex-col justify-between">
+<div class="p-6">
+<div class="flex items-center justify-between gap-2 mb-3">
+<span class="px-2.5 py-1 rounded-full text-xs font-bold bg-amber-50 dark:bg-amber-950/40 text-amber-600 dark:text-amber-400">Generadores</span>
+<span class="text-xs font-semibold text-emerald-600 bg-emerald-50 dark:bg-emerald-950/40 px-2 py-0.5 rounded">Disponible</span>
+</div>
+<h3 class="text-lg font-bold text-slate-900 dark:text-white mb-1">Generador Eléctrico Portátil 3.5 kW</h3>
+<p class="text-xs text-slate-500 dark:text-slate-400 font-body mb-4 leading-relaxed">Gasolina / arranque manual y eléctrico silencioso para emergencias.</p>
+<div class="text-2xl font-black text-slate-900 dark:text-white mb-2">$580.00 <span class="text-xs font-normal text-slate-500">USD</span></div>
+<p class="text-[11px] text-slate-400">Aprox. 21,300 MXN / Autonomía 8 hrs</p>
+</div>
+<div class="p-6 pt-0">
+<button class="w-full py-2.5 rounded-xl bg-primary hover:bg-primary-hover text-white text-xs font-bold shadow-md shadow-primary/20 transition-all flex items-center justify-center gap-1.5" onclick="alert('Producto agregado al carrito de cotización');">
+<span class="material-symbols-outlined text-base">shopping_cart</span>
+<span>Agregar al carrito</span>
+</button>
+</div>
+</div>
+<!-- P5 -->
+<div class="bg-white dark:bg-card-dark rounded-2xl border border-slate-200/80 dark:border-slate-800 overflow-hidden shadow-sm hover:shadow-xl hover:border-primary/40 transition-all flex flex-col justify-between">
+<div class="p-6">
+<div class="flex items-center justify-between gap-2 mb-3">
+<span class="px-2.5 py-1 rounded-full text-xs font-bold bg-amber-50 dark:bg-amber-950/40 text-amber-600 dark:text-amber-400">Plantas eléctricas</span>
+<span class="text-xs font-semibold text-cyan-600 bg-cyan-50 dark:bg-cyan-950/40 px-2 py-0.5 rounded">Bajo pedido</span>
+</div>
+<h3 class="text-lg font-bold text-slate-900 dark:text-white mb-1">Planta Eléctrica de Respaldo 20 kVA</h3>
+<p class="text-xs text-slate-500 dark:text-slate-400 font-body mb-4 leading-relaxed">Diésel, cabina insonorizada para condominios e industrias.</p>
+<div class="text-2xl font-black text-slate-900 dark:text-white mb-2">$4,850.00 <span class="text-xs font-normal text-slate-500">USD</span></div>
+<p class="text-[11px] text-slate-400">Aprox. 178,000 MXN / Incluye tablero ATS</p>
+</div>
+<div class="p-6 pt-0">
+<button class="w-full py-2.5 rounded-xl bg-primary hover:bg-primary-hover text-white text-xs font-bold shadow-md shadow-primary/20 transition-all flex items-center justify-center gap-1.5" onclick="alert('Producto agregado al carrito de cotización');">
+<span class="material-symbols-outlined text-base">shopping_cart</span>
+<span>Agregar al carrito</span>
+</button>
+</div>
+</div>
+<!-- P6 -->
+<div class="bg-white dark:bg-card-dark rounded-2xl border border-slate-200/80 dark:border-slate-800 overflow-hidden shadow-sm hover:shadow-xl hover:border-primary/40 transition-all flex flex-col justify-between">
+<div class="p-6">
+<div class="flex items-center justify-between gap-2 mb-3">
+<span class="px-2.5 py-1 rounded-full text-xs font-bold bg-amber-50 dark:bg-amber-950/40 text-amber-600 dark:text-amber-400">Sistemas Inverter</span>
+<span class="text-xs font-semibold text-emerald-600 bg-emerald-50 dark:bg-emerald-950/40 px-2 py-0.5 rounded">En stock</span>
+</div>
+<h3 class="text-lg font-bold text-slate-900 dark:text-white mb-1">Sistema Inverter Residencial 3 kW</h3>
+<p class="text-xs text-slate-500 dark:text-slate-400 font-body mb-4 leading-relaxed">Onda senoidal pura, cargador inteligente y banco de baterías.</p>
+<div class="text-2xl font-black text-slate-900 dark:text-white mb-2">$920.00 <span class="text-xs font-normal text-slate-500">USD</span></div>
+<p class="text-[11px] text-slate-400">Aprox. 33,800 MXN / Cero ruido ni emisiones</p>
+</div>
+<div class="p-6 pt-0">
+<button class="w-full py-2.5 rounded-xl bg-primary hover:bg-primary-hover text-white text-xs font-bold shadow-md shadow-primary/20 transition-all flex items-center justify-center gap-1.5" onclick="alert('Producto agregado al carrito de cotización');">
+<span class="material-symbols-outlined text-base">shopping_cart</span>
+<span>Agregar al carrito</span>
+</button>
+</div>
+</div>
+<!-- P7 -->
+<div class="bg-white dark:bg-card-dark rounded-2xl border border-slate-200/80 dark:border-slate-800 overflow-hidden shadow-sm hover:shadow-xl hover:border-primary/40 transition-all flex flex-col justify-between">
+<div class="p-6">
+<div class="flex items-center justify-between gap-2 mb-3">
+<span class="px-2.5 py-1 rounded-full text-xs font-bold bg-amber-50 dark:bg-amber-950/40 text-amber-600 dark:text-amber-400">Breakers</span>
+<span class="text-xs font-semibold text-emerald-600 bg-emerald-50 dark:bg-emerald-950/40 px-2 py-0.5 rounded">En stock</span>
+</div>
+<h3 class="text-lg font-bold text-slate-900 dark:text-white mb-1">Breaker Termomagnético 2x40A</h3>
+<p class="text-xs text-slate-500 dark:text-slate-400 font-body mb-4 leading-relaxed">Protección industrial contra sobrecargas y cortocircuitos DIN.</p>
+<div class="text-2xl font-black text-slate-900 dark:text-white mb-2">$18.50 <span class="text-xs font-normal text-slate-500">USD</span></div>
+<p class="text-[11px] text-slate-400">Aprox. 680 MXN / Certificación UL/CE</p>
+</div>
+<div class="p-6 pt-0">
+<button class="w-full py-2.5 rounded-xl bg-primary hover:bg-primary-hover text-white text-xs font-bold shadow-md shadow-primary/20 transition-all flex items-center justify-center gap-1.5" onclick="alert('Producto agregado al carrito de cotización');">
+<span class="material-symbols-outlined text-base">shopping_cart</span>
+<span>Agregar al carrito</span>
+</button>
+</div>
+</div>
+<!-- P8 -->
+<div class="bg-white dark:bg-card-dark rounded-2xl border border-slate-200/80 dark:border-slate-800 overflow-hidden shadow-sm hover:shadow-xl hover:border-primary/40 transition-all flex flex-col justify-between">
+<div class="p-6">
+<div class="flex items-center justify-between gap-2 mb-3">
+<span class="px-2.5 py-1 rounded-full text-xs font-bold bg-amber-50 dark:bg-amber-950/40 text-amber-600 dark:text-amber-400">Transfer breakers</span>
+<span class="text-xs font-semibold text-emerald-600 bg-emerald-50 dark:bg-emerald-950/40 px-2 py-0.5 rounded">En stock</span>
+</div>
+<h3 class="text-lg font-bold text-slate-900 dark:text-white mb-1">Transfer Breaker Automático 63A</h3>
+<p class="text-xs text-slate-500 dark:text-slate-400 font-body mb-4 leading-relaxed">Conmutación segura instantánea red/generador sin corte.</p>
+<div class="text-2xl font-black text-slate-900 dark:text-white mb-2">$75.00 <span class="text-xs font-normal text-slate-500">USD</span></div>
+<p class="text-[11px] text-slate-400">Aprox. 2,750 MXN / Protección integrada</p>
+</div>
+<div class="p-6 pt-0">
+<button class="w-full py-2.5 rounded-xl bg-primary hover:bg-primary-hover text-white text-xs font-bold shadow-md shadow-primary/20 transition-all flex items-center justify-center gap-1.5" onclick="alert('Producto agregado al carrito de cotización');">
+<span class="material-symbols-outlined text-base">shopping_cart</span>
+<span>Agregar al carrito</span>
+</button>
+</div>
+</div>
+<!-- P9 -->
+<div class="bg-white dark:bg-card-dark rounded-2xl border border-slate-200/80 dark:border-slate-800 overflow-hidden shadow-sm hover:shadow-xl hover:border-primary/40 transition-all flex flex-col justify-between">
+<div class="p-6">
+<div class="flex items-center justify-between gap-2 mb-3">
+<span class="px-2.5 py-1 rounded-full text-xs font-bold bg-amber-50 dark:bg-amber-950/40 text-amber-600 dark:text-amber-400">Cableado eléctrico</span>
+<span class="text-xs font-semibold text-emerald-600 bg-emerald-50 dark:bg-emerald-950/40 px-2 py-0.5 rounded">Por rollo</span>
+</div>
+<h3 class="text-lg font-bold text-slate-900 dark:text-white mb-1">Cableado Eléctrico THHN Calibre 10 AWG</h3>
+<p class="text-xs text-slate-500 dark:text-slate-400 font-body mb-4 leading-relaxed">Rollo 100 metros 100% cobre para alta demanda de potencia.</p>
+<div class="text-2xl font-black text-slate-900 dark:text-white mb-2">$85.00 <span class="text-xs font-normal text-slate-500">USD</span></div>
+<p class="text-[11px] text-slate-400">Aprox. 3,120 MXN / Certificación de seguridad</p>
+</div>
+<div class="p-6 pt-0">
+<button class="w-full py-2.5 rounded-xl bg-primary hover:bg-primary-hover text-white text-xs font-bold shadow-md shadow-primary/20 transition-all flex items-center justify-center gap-1.5" onclick="alert('Producto agregado al carrito de cotización');">
+<span class="material-symbols-outlined text-base">shopping_cart</span>
+<span>Agregar al carrito</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- 9. SECCIÓN ESTIMADOR DE COTIZACIÓN (CALCULADORA INTERACTIVA) -->
+<section class="py-16 bg-white dark:bg-card-dark border-b border-slate-200/80 dark:border-slate-800" id="estimador">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="text-center max-w-3xl mx-auto mb-12">
+<span class="inline-block px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-primary/10 text-primary mb-2">Calculadora en tiempo real</span>
+<h2 class="text-3xl font-black text-slate-900 dark:text-white tracking-tight">Estimador de Cotización</h2>
+<p class="mt-2 text-sm text-slate-600 dark:text-slate-300 font-body">Configura los componentes de tu requerimiento y obtén un cálculo orientativo al instante.</p>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+<!-- Controles -->
+<div class="lg:col-span-7 bg-slate-50 dark:bg-slate-900/60 p-6 sm:p-8 rounded-3xl border border-slate-200/80 dark:border-slate-800 flex flex-col justify-between">
+<div class="space-y-6">
+<div>
+<label class="block text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300 mb-2">Tipo de Solución</label>
+<div class="grid grid-cols-2 gap-3">
+<button class="px-4 py-3 rounded-xl border-2 border-primary bg-primary/10 text-primary font-bold text-sm text-center transition-all" id="btn-tipo-agua" onclick="setSolutionType('agua')" type="button">
+                  Medidores de Agua
+                </button>
+<button class="px-4 py-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-card-dark text-slate-700 dark:text-slate-300 font-bold text-sm text-center hover:border-primary transition-all" id="btn-tipo-elec" onclick="setSolutionType('electrico')" type="button">
+                  Soluciones Eléctricas
+                </button>
+</div>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+<div>
+<label class="block text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300 mb-2" for="calc-producto">Equipo / Modelo</label>
+<select class="w-full px-4 py-2.5 rounded-xl bg-white dark:bg-card-dark border border-slate-300 dark:border-slate-700 text-sm" id="calc-producto" onchange="recalculateEstimator()">
+<option value="45">Medidor de Agua Contador 1/2" ($45)</option>
+<option value="65">Medidor de Agua 3/4" ($65)</option>
+<option value="110">Medidor de Agua 1" ($110)</option>
+<option value="85">Medidor Inteligente SISA NFC ($85)</option>
+</select>
+</div>
+<div>
+<label class="block text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300 mb-2" for="calc-cantidad">Cantidad (Unidades / Puntos)</label>
+<input class="w-full px-4 py-2.5 rounded-xl bg-white dark:bg-card-dark border border-slate-300 dark:border-slate-700 text-sm" id="calc-cantidad" max="500" min="1" oninput="recalculateEstimator()" type="number" value="10"/>
+</div>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+<div>
+<label class="block text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300 mb-2" for="calc-instalacion">Servicio de Instalación y Calibración</label>
+<select class="w-full px-4 py-2.5 rounded-xl bg-white dark:bg-card-dark border border-slate-300 dark:border-slate-700 text-sm" id="calc-instalacion" onchange="recalculateEstimator()">
+<option value="0">Solo suministro de equipos</option>
+<option selected="" value="25">Instalación estándar y pruebas (+ $25 / unidad)</option>
+<option value="40">Instalación + Acometida certificada (+ $40 / unidad)</option>
+</select>
+</div>
+<div>
+<label class="block text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300 mb-2" for="calc-descuento">Descuento por Volumen / Proyecto</label>
+<select class="w-full px-4 py-2.5 rounded-xl bg-white dark:bg-card-dark border border-slate-300 dark:border-slate-700 text-sm" id="calc-descuento" onchange="recalculateEstimator()">
+<option value="0">Precio estándar (1 - 4 unid)</option>
+<option selected="" value="0.05">Condominio mediano (5 - 20 unid / 5% desc)</option>
+<option value="0.10">Macro proyecto (+20 unid / 10% desc)</option>
+</select>
+</div>
+</div>
+</div>
+<div class="mt-6 pt-4 border-t border-slate-200 dark:border-slate-800 flex items-center justify-between text-xs text-slate-500">
+<span>* Valores referenciales sujetos a inspección técnica en sitio.</span>
+</div>
+</div>
+<!-- Tarjeta de Resumen -->
+<div class="lg:col-span-5 bg-gradient-to-br from-[#0b1c30] to-[#09395b] text-white p-8 rounded-3xl shadow-xl flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between mb-4">
+<span class="text-xs font-bold tracking-widest uppercase text-cyan-300">Presupuesto Estimado</span>
+<span class="material-symbols-outlined text-cyan-300">calculate</span>
+</div>
+<h3 class="text-lg font-bold text-white mb-6">Resumen de tu Inversión</h3>
+<div class="space-y-3 font-body text-sm text-slate-200 mb-6">
+<div class="flex justify-between pb-2 border-b border-white/10">
+<span>Costo equipos:</span>
+<span class="font-bold text-white" id="res-equipos">$450.00 USD</span>
+</div>
+<div class="flex justify-between pb-2 border-b border-white/10">
+<span>Servicio instalación:</span>
+<span class="font-bold text-white" id="res-instalacion">$250.00 USD</span>
+</div>
+<div class="flex justify-between pb-2 border-b border-white/10">
+<span>Descuento aplicado:</span>
+<span class="font-bold text-emerald-400" id="res-descuento">-$35.00 USD</span>
+</div>
+</div>
+<div class="bg-white/10 p-4 rounded-2xl mb-6">
+<div class="text-xs font-medium text-cyan-200 uppercase tracking-wider mb-1">Total Aproximado:</div>
+<div class="text-3xl sm:text-4xl font-black text-white tracking-tight" id="res-total">$665.00 USD</div>
+<div class="text-xs text-slate-300 mt-1">Garantía por escrito de 1 año + soporte A1 Group</div>
+</div>
+</div>
+<div class="space-y-3">
+<a class="w-full py-3.5 rounded-xl bg-primary hover:bg-primary-hover text-white text-center font-bold text-sm tracking-wide shadow-lg shadow-primary/30 transition-all block" href="#cotizacion">
+              Formalizar Cotización con este Cálculo
+            </a>
+<button class="w-full py-2.5 rounded-xl border border-white/30 hover:bg-white/10 text-white text-xs font-bold transition-all" onclick="recalculateEstimator(); alert('Valores recalculados');">
+              Reiniciar cálculo
+            </button>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- 8. SECCIÓN SOLICITA TU COTIZACIÓN (QUOTE WRAP) -->
+<section class="py-16 bg-slate-50 dark:bg-slate-900/40" id="cotizacion">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+<!-- Columna Izquierda: Información Institucional -->
+<div class="lg:col-span-5 flex flex-col gap-6" id="contacto-info">
+<div>
+<span class="inline-block px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-primary/10 text-primary mb-2">Atención a empresas y particulares</span>
+<h2 class="text-3xl font-black text-slate-900 dark:text-white tracking-tight leading-tight mb-4">
+              Solicita tu Cotización
+            </h2>
+<p class="text-slate-600 dark:text-slate-300 font-body text-sm leading-relaxed mb-6">
+              Atendemos requerimientos para residencias, constructoras, condominios y cadenas comerciales en toda Venezuela.
+            </p>
+</div>
+<div class="space-y-4 font-body">
+<div class="flex items-start gap-3 p-3.5 rounded-xl bg-white dark:bg-card-dark border border-slate-200/80 dark:border-slate-800 shadow-sm">
+<span class="material-symbols-outlined text-primary text-xl mt-0.5">bolt</span>
+<div>
+<h4 class="font-bold text-slate-900 dark:text-white text-sm">Respuesta rápida</h4>
+<p class="text-xs text-slate-500 dark:text-slate-400">Atención técnica en menos de 24 horas hábiles.</p>
+</div>
+</div>
+<div class="flex items-start gap-3 p-3.5 rounded-xl bg-white dark:bg-card-dark border border-slate-200/80 dark:border-slate-800 shadow-sm">
+<span class="material-symbols-outlined text-primary text-xl mt-0.5">support_agent</span>
+<div>
+<h4 class="font-bold text-slate-900 dark:text-white text-sm">Atención personalizada</h4>
+<p class="text-xs text-slate-500 dark:text-slate-400">Ingenieros capacitados para responder tus dudas específicas.</p>
+</div>
+</div>
+<div class="flex items-start gap-3 p-3.5 rounded-xl bg-white dark:bg-card-dark border border-slate-200/80 dark:border-slate-800 shadow-sm">
+<span class="material-symbols-outlined text-primary text-xl mt-0.5">price_check</span>
+<div>
+<h4 class="font-bold text-slate-900 dark:text-white text-sm">Precios para proyectos y empresas</h4>
+<p class="text-xs text-slate-500 dark:text-slate-400">Planes con descuentos por volumen y acometidas integrales.</p>
+</div>
+</div>
+<div class="flex items-start gap-3 p-3.5 rounded-xl bg-white dark:bg-card-dark border border-slate-200/80 dark:border-slate-800 shadow-sm">
+<span class="material-symbols-outlined text-primary text-xl mt-0.5">handshake</span>
+<div>
+<h4 class="font-bold text-slate-900 dark:text-white text-sm">Sin compromiso</h4>
+<p class="text-xs text-slate-500 dark:text-slate-400">Evaluamos tu esquema actual y te entregamos la propuesta idónea.</p>
+</div>
+</div>
+</div>
+<!-- Contacto Directo Wrap -->
+<div class="p-6 rounded-2xl bg-[#03375b] text-white shadow-lg space-y-3">
+<h4 class="font-bold text-sm text-cyan-300 uppercase tracking-wider">Contacto Directo</h4>
+<div class="space-y-2 text-sm">
+<div class="flex items-center gap-2">
+<span>📞</span>
+<a class="hover:underline font-semibold" href="tel:+58424833087">+58 424833087</a>
+</div>
+<div class="flex items-center gap-2">
+<span>✉</span>
+<a class="hover:underline font-semibold break-all" href="mailto:a1groupca1@gmail.com">a1groupca1@gmail.com</a>
+</div>
+<div class="flex items-center gap-2">
+<span>📍</span>
+<span class="text-cyan-100">Isla de Margarita / Toda Venezuela</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Columna Derecha: Formulario Interactivo Completo -->
+<div class="lg:col-span-7 bg-white dark:bg-card-dark p-8 sm:p-10 rounded-3xl border border-slate-200/80 dark:border-slate-800 shadow-xl">
+<div class="mb-6">
+<h3 class="text-2xl font-black text-slate-900 dark:text-white tracking-tight">
+              Completa los datos de tu solicitud
+            </h3>
+<p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1 font-body">
+              Llena el siguiente formulario para que nuestro departamento técnico elabore tu presupuesto formal.
+            </p>
+</div>
+<form class="space-y-4" id="main-quote-form" onsubmit="event.preventDefault(); alert('¡Cotización recibida con éxito! Un especialista de A1 Group te contactará hoy mismo.'); this.reset();">
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+<div>
+<label class="block text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300 mb-1.5" for="form-nombre">Nombre completo *</label>
+<input class="w-full px-4 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/80 border border-slate-300 dark:border-slate-700 text-sm focus:ring-2 focus:ring-primary focus:border-transparent transition-all" id="form-nombre" placeholder="Ej. Juan Pérez" required="" type="text"/>
+</div>
+<div>
+<label class="block text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300 mb-1.5" for="form-email">Correo electrónico *</label>
+<input class="w-full px-4 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/80 border border-slate-300 dark:border-slate-700 text-sm focus:ring-2 focus:ring-primary focus:border-transparent transition-all" id="form-email" placeholder="nombre@correo.com" required="" type="email"/>
+</div>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+<div>
+<label class="block text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300 mb-1.5" for="form-telefono">Teléfono / WhatsApp *</label>
+<input class="w-full px-4 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/80 border border-slate-300 dark:border-slate-700 text-sm focus:ring-2 focus:ring-primary focus:border-transparent transition-all" id="form-telefono" placeholder="+58 412 1234567" required="" type="tel"/>
+</div>
+<div>
+<label class="block text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300 mb-1.5" for="form-tipo">Tipo de producto o servicio *</label>
+<select class="w-full px-4 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/80 border border-slate-300 dark:border-slate-700 text-sm focus:ring-2 focus:ring-primary focus:border-transparent transition-all" id="form-tipo" required="">
+<option value="">Selecciona una opción...</option>
+<option value="medidores">Medidores de Agua (Mecánicos / Prepago)</option>
+<option value="sisa">Sistema SISA para Condominios</option>
+<option value="generadores">Generadores Eléctricos Portátiles</option>
+<option value="plantas">Plantas Eléctricas Industriales</option>
+<option value="inverter">Sistemas Inverter Residenciales</option>
+<option value="breakers">Breakers y Conmutadores Transfer</option>
+<option value="cableado">Cableado y Tableros Eléctricos</option>
+<option value="otro">Otro requerimiento específico</option>
+</select>
+</div>
+</div>
+<div>
+<label class="block text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300 mb-1.5" for="form-mensaje">Mensaje o descripción del proyecto *</label>
+<textarea class="w-full px-4 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/80 border border-slate-300 dark:border-slate-700 text-sm focus:ring-2 focus:ring-primary focus:border-transparent transition-all" id="form-mensaje" placeholder="Describe cantidades requeridas, si es para condominio o casa particular, ubicación y especificaciones técnicas..." required="" rows="3"></textarea>
+</div>
+<div>
+<label class="block text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300 mb-1.5" for="form-file">Adjuntar archivo o plano (opcional)</label>
+<input class="w-full text-xs text-slate-500 file:mr-4 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-primary/10 file:text-primary hover:file:bg-primary/20" id="form-file" type="file"/>
+</div>
+<div class="pt-2">
+<button class="w-full py-3.5 rounded-xl bg-primary hover:bg-primary-hover text-white font-extrabold text-sm tracking-wide shadow-lg shadow-primary/30 active:scale-95 transition-all flex items-center justify-center gap-2" type="submit">
+<span>Enviar Solicitud de Cotización</span>
+<span class="material-symbols-outlined text-lg">send</span>
+</button>
+<p class="text-center text-[11px] text-slate-500 dark:text-slate-400 mt-2">
+                Privacidad garantizada. No compartimos tus datos con terceros.
+              </p>
+</div>
+</form>
+</div>
+</div>
+</div>
+</section>
+<!-- 10. SECCIÓN MARCAS ALIADAS -->
+<section class="py-10 bg-white dark:bg-card-dark border-t border-slate-200/80 dark:border-slate-800">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+<p class="text-xs uppercase tracking-widest font-bold text-slate-400 dark:text-slate-500 mb-6">
+        Trabajamos con las mejores marcas
+      </p>
+<div class="flex flex-wrap items-center justify-center gap-8 sm:gap-14 text-slate-500 dark:text-slate-400 font-bold text-base sm:text-lg">
+<span class="hover:text-primary transition-colors cursor-pointer">Rotoplas</span>
+<span class="hover:text-primary transition-colors cursor-pointer">Helvex</span>
+<span class="hover:text-primary transition-colors cursor-pointer">Honeywell</span>
+<span class="hover:text-primary transition-colors cursor-pointer">Urrea</span>
+<span class="hover:text-primary transition-colors cursor-pointer">Truper</span>
+</div>
+</div>
+</section>
+<!-- 11. FOOTER COMPLETO -->
+<footer class="bg-[#0071a6] text-white pt-14 pb-8 px-6 lg:px-12 text-sm border-t border-cyan-800" id="nosotros">
+<div class="max-w-7xl mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10 mb-12">
+<!-- Col 1 -->
+<div>
+<div class="mb-4">
+<img alt="A1 Group Gerencia de Inmuebles" class="h-10 w-auto object-contain brightness-0 invert" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD_JqzdwcT-wcQyojiJPRdGrfq4l8xYZtJ9BcaocxqWtLvLaIzigH3RIKckA4BLuFytN6la1HzLA7PmHdB4aMirQsJ749XNlG-n1m31fT9cQro0YL00pa_26SSnyJN7YulQtLEa0Eo3CnEJjmPg_8IGClb_KQ1Tt_OXkq_TvdKcyQchWeDQSPmmtci3gcdbNkqr3CBDaKjiibG-DeWnJz7P7N-c4xD3BLxxheWmkAHCV7KiKqZicAXjnr5nFk6SxOI7P2Y"/>
+</div>
+<p class="text-white/90 text-xs sm:text-sm font-body leading-relaxed max-w-xs">
+          Soluciones profesionales en medidores de agua y sistemas eléctricos para condominios, residencias e industrias.
+        </p>
+</div>
+<!-- Col 2 -->
+<div>
+<h4 class="text-sm font-bold text-white uppercase tracking-wider mb-4">Enlaces rápidos</h4>
+<ul class="space-y-2 text-white/90 text-xs sm:text-sm">
+<li><a class="hover:underline hover:text-white transition-colors" href="#inicio">Inicio</a></li>
+<li><a class="hover:underline hover:text-white transition-colors" href="#catalogo">Productos</a></li>
+<li><a class="hover:underline hover:text-white transition-colors" href="#soluciones-electricas">Soluciones Eléctricas</a></li>
+<li><a class="hover:underline hover:text-white transition-colors" href="#nosotros-info">Nosotros</a></li>
+<li><a class="hover:underline hover:text-white transition-colors" href="#estimador">Estimador</a></li>
+<li><a class="hover:underline hover:text-white transition-colors" href="#cotizacion">Cotización</a></li>
+</ul>
+</div>
+<!-- Col 3 -->
+<div>
+<h4 class="text-sm font-bold text-white uppercase tracking-wider mb-4">Contáctanos</h4>
+<ul class="space-y-2.5 text-white/90 text-xs sm:text-sm">
+<li class="flex items-center gap-2">
+<span>📞</span>
+<a class="hover:underline hover:text-white transition-colors" href="tel:+58424833087">+58 424833087</a>
+</li>
+<li class="flex items-center gap-2">
+<span>✉</span>
+<a class="hover:underline hover:text-white transition-colors break-all" href="mailto:a1groupca1@gmail.com">a1groupca1@gmail.com</a>
+</li>
+<li class="flex items-center gap-2">
+<span>📍</span>
+<span>Venezuela</span>
+</li>
+</ul>
+</div>
+<!-- Col 4 -->
+<div>
+<h4 class="text-sm font-bold text-white uppercase tracking-wider mb-4">Síguenos</h4>
+<div class="space-y-2 text-white/90 text-xs break-all leading-relaxed">
+<p>
+<a class="hover:underline hover:text-white transition-colors flex items-center gap-1.5" href="https://www.facebook.com/share/19iUrs6J5E/" rel="noopener" target="_blank">
+<span>🌐</span> Facebook Oficial
+            </a>
+</p>
+<p>
+<a class="hover:underline hover:text-white transition-colors flex items-center gap-1.5" href="https://www.instagram.com/a1groupvzla?stkn=MWtnNWw0NG5xdmd3NQ==" rel="noopener" target="_blank">
+<span>📷</span> @a1groupvzla
+            </a>
+</p>
+</div>
+</div>
+</div>
+<!-- Copyright -->
+<div class="max-w-7xl mx-auto pt-6 border-t border-white/20 flex flex-col sm:flex-row items-center justify-between text-xs text-white/80 gap-3">
+<p>© 2025 A1 Group Gerencia de Inmuebles. Todos los derechos reservados.</p>
+<div class="flex items-center gap-4">
+<a class="hover:underline" href="#">Políticas de Privacidad</a>
+<span>•</span>
+<a class="hover:underline" href="#">Términos de Servicio</a>
+</div>
+</div>
+</footer>
+<!-- BOTÓN FLOTANTE DE CARRITO -->
+<a class="fixed bottom-6 right-6 z-40 bg-primary hover:bg-primary-hover text-white w-14 h-14 rounded-full shadow-2xl flex items-center justify-center transition-all hover:scale-110 active:scale-95 ring-4 ring-white/50" href="#cotizacion" onclick="alert('Abriendo carrito de compra y cotización...');" title="Ver carrito / Cotizar">
+<span class="material-symbols-outlined text-2xl">shopping_cart</span>
+<span class="absolute -top-1 -right-1 bg-amber-500 text-slate-900 text-[10px] font-black w-5 h-5 rounded-full flex items-center justify-center border-2 border-white">3</span>
+</a>
+<!-- SCRIPTS -->
+<script>
+    // Theme toggle
+    const themeToggleBtn = document.getElementById('theme-toggle');
+    themeToggleBtn.addEventListener('click', () => {
+      document.documentElement.classList.toggle('dark');
+      localStorage.setItem('theme', document.documentElement.classList.contains('dark') ? 'dark' : 'light');
+    });
+    if (localStorage.getItem('theme') === 'dark' || (!localStorage.getItem('theme') && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+      document.documentElement.classList.add('dark');
+    } else {
+      document.documentElement.classList.remove('dark');
+    }
+
+    // Estimador de Cotización Interactivo
+    const electricProducts = [
+      { name: "Generador Portátil 3.5 kW ($580)", price: 580 },
+      { name: "Planta Eléctrica Respaldo 20 kVA ($4,850)", price: 4850 },
+      { name: "Sistema Inverter Residencial 3 kW ($920)", price: 920 },
+      { name: "Breaker Termomagnético 2x40A ($18.50)", price: 18.5 },
+      { name: "Transfer Breaker Automático ($75)", price: 75 },
+      { name: "Rollo Cable THHN 10 AWG 100m ($85)", price: 85 }
+    ];
+
+    const waterProducts = [
+      { name: "Medidor de Agua Contador 1/2\" ($45)", price: 45 },
+      { name: "Medidor de Agua 3/4\" ($65)", price: 65 },
+      { name: "Medidor de Agua 1\" ($110)", price: 110 },
+      { name: "Medidor Inteligente SISA NFC ($85)", price: 85 }
+    ];
+
+    let currentType = 'agua';
+
+    function setSolutionType(type) {
+      currentType = type;
+      const btnAgua = document.getElementById('btn-tipo-agua');
+      const btnElec = document.getElementById('btn-tipo-elec');
+      const selectProd = document.getElementById('calc-producto');
+
+      if (type === 'agua') {
+        btnAgua.className = "px-4 py-3 rounded-xl border-2 border-primary bg-primary/10 text-primary font-bold text-sm text-center transition-all";
+        btnElec.className = "px-4 py-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-card-dark text-slate-700 dark:text-slate-300 font-bold text-sm text-center hover:border-primary transition-all";
+        selectProd.innerHTML = waterProducts.map(p => `<option value="${p.price}">${p.name}</option>`).join('');
+      } else {
+        btnElec.className = "px-4 py-3 rounded-xl border-2 border-primary bg-primary/10 text-primary font-bold text-sm text-center transition-all";
+        btnAgua.className = "px-4 py-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-card-dark text-slate-700 dark:text-slate-300 font-bold text-sm text-center hover:border-primary transition-all";
+        selectProd.innerHTML = electricProducts.map(p => `<option value="${p.price}">${p.name}</option>`).join('');
+      }
+      recalculateEstimator();
+    }
+
+    function recalculateEstimator() {
+      const prodPrice = parseFloat(document.getElementById('calc-producto').value) || 45;
+      const qty = parseInt(document.getElementById('calc-cantidad').value, 10) || 1;
+      const instPerUnit = parseFloat(document.getElementById('calc-instalacion').value) || 0;
+      const discountRate = parseFloat(document.getElementById('calc-descuento').value) || 0;
+
+      const subtotalEquipos = prodPrice * qty;
+      const subtotalInstalacion = instPerUnit * qty;
+      const grossTotal = subtotalEquipos + subtotalInstalacion;
+      const discount = grossTotal * discountRate;
+      const netTotal = grossTotal - discount;
+
+      document.getElementById('res-equipos').textContent = `$${subtotalEquipos.toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2})} USD`;
+      document.getElementById('res-instalacion').textContent = `$${subtotalInstalacion.toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2})} USD`;
+      document.getElementById('res-descuento').textContent = `-$${discount.toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2})} USD`;
+      document.getElementById('res-total').textContent = `$${netTotal.toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2})} USD`;
+    }
+
+    // Inicializar cálculo al cargar
+    document.addEventListener('DOMContentLoaded', () => {
+      recalculateEstimator();
+    });
+  </script>
+</body></html>
