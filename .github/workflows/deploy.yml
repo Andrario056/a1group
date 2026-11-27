@@ -64,9 +64,6 @@ jobs:
 
       - name: Configurar Pages
         uses: actions/configure-pages@v5
-        with:
-          # Habilita Pages automáticamente la primera vez.
-          enablement: true
 
       - name: Subir artefacto
         uses: actions/upload-pages-artifact@v3
