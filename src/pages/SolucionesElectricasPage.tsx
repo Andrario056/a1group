@@ -6,7 +6,9 @@ import { Seo } from "@/components/common/Seo";
 import { CtaBand } from "@/components/sections/CtaBand";
 import { PageHero } from "@/components/sections/PageHero";
 import { SectionHeader } from "@/components/sections/SectionHeader";
-import { electrica } from "@/content/soluciones";
+import { CatalogBoundary } from "@/components/catalog/CatalogBoundary";
+import { useService } from "@/hooks/useCatalog";
+import { asset } from "@/lib/asset";
 
 const heroStats = [
   { value: "Carga", label: "Dimensionamiento técnico" },
@@ -19,6 +21,12 @@ const heroStats = [
  * llamada a la acción para proyectos de respaldo.
  */
 export function SolucionesElectricasPage() {
+  const { data: electrica, isLoading, error, refetch } = useService("electrico");
+
+  if (isLoading || error || !electrica) {
+    return <CatalogBoundary isLoading={isLoading} error={error} onRetry={refetch} />;
+  }
+
   return (
     <>
       <Seo
@@ -54,7 +62,7 @@ export function SolucionesElectricasPage() {
           <div className="relative">
             <div className="overflow-hidden rounded-2xl border border-border/70 bg-card p-2 shadow-sm">
               <img
-                src="/images/tablero-electrico.jpg"
+                src={asset("/images/tablero-electrico.jpg")}
                 alt="Tablero eléctrico instalado por A1 Group"
                 className="aspect-[4/3] w-full rounded-xl object-cover"
                 loading="eager"
@@ -105,7 +113,7 @@ export function SolucionesElectricasPage() {
           <div className="grid gap-10 lg:grid-cols-[0.95fr_1.05fr] lg:items-center">
             <div className="order-2 overflow-hidden rounded-2xl border border-border/70 bg-card p-2 shadow-sm lg:order-1">
               <img
-                src="/images/ingeniero-electrico.jpg"
+                src={asset("/images/ingeniero-electrico.jpg")}
                 alt="Ingeniero de A1 Group revisando un tablero eléctrico"
                 className="aspect-[4/3] w-full rounded-xl object-cover"
                 loading="lazy"

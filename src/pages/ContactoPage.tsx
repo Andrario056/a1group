@@ -10,6 +10,7 @@ import { FaqSection } from "@/components/sections/FaqSection";
 import { PageHero } from "@/components/sections/PageHero";
 import { faqs } from "@/content/faqs";
 import { site } from "@/content/site";
+import { asset } from "@/lib/asset";
 
 const tips = [
   "Nombre del condominio o empresa",
@@ -56,7 +57,7 @@ export function ContactoPage() {
         media={
           <div className="overflow-hidden rounded-2xl border border-border/70 bg-card p-2 shadow-sm">
             <img
-              src="/images/contacto-control.jpg"
+              src={asset("/images/contacto-control.jpg")}
               alt="Equipo de A1 Group monitoreando sistemas desde una sala de control"
               className="aspect-[4/3] w-full rounded-xl object-cover"
               loading="eager"

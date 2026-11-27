@@ -1,0 +1,30 @@
+// API de cotizaciones · schema propio en Supabase Postgres.
+// multiSchema mantiene estas tablas fuera del schema public (no se exponen
+// vía la API automática de Supabase).
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+  schemas   = ["quotes"]
+}
+
+model QuoteRequest {
+  id        String   @id @default(cuid())
+  name      String
+  email     String
+  phone     String
+  location  String
+  service   String
+  building  String?
+  units     Int?
+  message   String?
+  estimate  Json?
+  createdAt DateTime @default(now())
+
+  @@schema("quotes")
+}

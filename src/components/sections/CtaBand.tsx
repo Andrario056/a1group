@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import { IconArrowRight, IconArrowUpRight, IconCircleCheck } from "@tabler/icons-react";
 import { Button } from "@/components/ui/button";
+import { asset } from "@/lib/asset";
 
 type CtaBandProps = {
   title?: string;
@@ -31,7 +32,7 @@ export function CtaBand({
         <div className="relative overflow-hidden rounded-3xl bg-[#07283c] text-white">
           {/* Fotografía de equipo como fondo; el degradado reserva el lado izquierdo para el texto. */}
           <img
-            src="/images/fondo-equipo.jpg"
+            src={asset("/images/fondo-equipo.jpg")}
             alt=""
             aria-hidden="true"
             loading="lazy"

@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, type FormEvent } from "react";
 import { IconSend } from "@tabler/icons-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
@@ -15,6 +15,17 @@ import { Textarea } from "@/components/ui/textarea";
 import { FormSuccess } from "@/components/forms/FormSuccess";
 import { fieldControlClass, selectTriggerClass } from "@/components/forms/formStyles";
 import { site } from "@/content/site";
+import type { QuoteEstimate } from "@/lib/quote";
+
+const API_URL = (
+  (import.meta.env.VITE_API_URL as string | undefined) ?? "http://localhost:4000"
+).replace(/\/$/, "");
+
+/** Extrae un campo de texto del formulario (ignora entradas File). */
+function formString(data: FormData, key: string): string {
+  const value = data.get(key);
+  return typeof value === "string" ? value : "";
+}
 
 const services = [
   "Solución integral (SISA + eléctrico)",
@@ -35,21 +46,60 @@ type QuoteFormProps = {
   defaultService?: string;
   title?: string;
   description?: string;
+  estimate?: QuoteEstimate;
 };
 
 /**
- * Formulario de cotización. Por ahora valida en el cliente y muestra
- * una confirmación; el envío real se conectará a la API en otra etapa.
+ * Formulario de cotización. Envía la solicitud y el desglose del estimador
+ * a la API de cotizaciones (api/), que la guarda en Supabase y notifica
+ * por correo a la empresa y al cliente.
  */
 export function QuoteForm({
   defaultService,
   title = "Solicitud de cotización e inspección",
   description = "Completa los datos y un asesor coordinará el diagnóstico de tu inmueble.",
+  estimate,
 }: QuoteFormProps) {
   const [submitted, setSubmitted] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
+  const [errorMessage, setErrorMessage] = useState<string | null>(null);
 
   if (submitted) {
     return <FormSuccess onReset={() => setSubmitted(false)} />;
+  }
+
+  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    const data = new FormData(event.currentTarget);
+    const units = Number(data.get("units"));
+    const payload = {
+      name: formString(data, "name"),
+      email: formString(data, "email"),
+      phone: formString(data, "phone"),
+      location: formString(data, "location"),
+      service: formString(data, "service"),
+      building: formString(data, "building") || undefined,
+      units: Number.isFinite(units) && units > 0 ? Math.round(units) : undefined,
+      message: formString(data, "message") || undefined,
+      estimate,
+      website: formString(data, "website"),
+    };
+
+    setSubmitting(true);
+    setErrorMessage(null);
+    try {
+      const res = await fetch(`${API_URL}/quotes`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+      });
+      if (!res.ok) throw new Error(`respuesta ${res.status}`);
+      setSubmitted(true);
+    } catch {
+      setErrorMessage("No pudimos enviar tu solicitud. Revisa tu conexión e inténtalo de nuevo.");
+    } finally {
+      setSubmitting(false);
+    }
   }
 
   return (
@@ -60,13 +110,16 @@ export function QuoteForm({
           <p className="text-sm leading-relaxed text-muted-foreground">{description}</p>
         </div>
 
-        <form
-          className="mt-6 space-y-4"
-          onSubmit={(event) => {
-            event.preventDefault();
-            setSubmitted(true);
-          }}
-        >
+        <form className="mt-6 space-y-4" onSubmit={handleSubmit}>
+          {/* Honeypot anti-spam: invisible para personas, los bots lo rellenan. */}
+          <input
+            type="text"
+            name="website"
+            tabIndex={-1}
+            autoComplete="off"
+            aria-hidden="true"
+            className="hidden"
+          />
           <div className="grid gap-4 sm:grid-cols-2">
             <div className="space-y-1.5">
               <Label htmlFor="quote-name">Nombre y apellido *</Label>
@@ -173,8 +226,14 @@ export function QuoteForm({
             />
           </div>
 
-          <Button type="submit" className="h-10 w-full sm:w-auto">
-            Enviar solicitud
+          {errorMessage && (
+            <p role="alert" className="text-sm font-medium text-destructive">
+              {errorMessage}
+            </p>
+          )}
+
+          <Button type="submit" disabled={submitting} className="h-10 w-full sm:w-auto">
+            {submitting ? "Enviando…" : "Enviar solicitud"}
             <IconSend data-icon="inline-end" />
           </Button>
 

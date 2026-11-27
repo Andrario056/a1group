@@ -26,6 +26,17 @@ export type QuoteBreakdown = {
   discountRate: number;
 };
 
+/** Desglose que viaja a la API de cotizaciones al aceptar la estimación. */
+export type QuoteEstimate = {
+  productSlug: string;
+  productName: string;
+  quantity: number;
+  unitPrice: number;
+  installationPrice: number;
+  discountRate: number;
+  total: number;
+};
+
 export const installationOptions: InstallationOption[] = [
   { id: "none", label: "Solo suministro de equipos", pricePerUnit: 0 },
   { id: "standard", label: "Instalación estándar y pruebas", pricePerUnit: 25 },

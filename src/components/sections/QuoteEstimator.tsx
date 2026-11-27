@@ -1,5 +1,10 @@
-import { useMemo, useState } from "react";
-import { IconArrowRight, IconCalculator, IconRotateClockwise } from "@tabler/icons-react";
+import { useEffect, useMemo, useState } from "react";
+import {
+  IconArrowRight,
+  IconCalculator,
+  IconLoader2,
+  IconRotateClockwise,
+} from "@tabler/icons-react";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
@@ -14,28 +19,80 @@ import {
 import { Separator } from "@/components/ui/separator";
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { fieldControlClass, selectTriggerClass } from "@/components/forms/formStyles";
-import { formatPrice, products, type Product } from "@/content/catalogo";
-import { calculateQuote, formatUsd, getVolumeTier, installationOptions } from "@/lib/quote";
+import { formatPrice, type Product } from "@/content/catalogo";
+import { useProducts } from "@/hooks/useCatalog";
+import {
+  calculateQuote,
+  formatUsd,
+  getVolumeTier,
+  installationOptions,
+  type QuoteEstimate,
+} from "@/lib/quote";
 
 type Family = "agua" | "electrica";
 
-const waterProducts = products.filter((product) => product.category === "medidores");
-const electricProducts = products.filter((product) => product.category !== "medidores");
-
-function getProductsForFamily(family: Family): Product[] {
-  return family === "agua" ? waterProducts : electricProducts;
-}
-
 type QuoteEstimatorProps = {
   initialProductSlug?: string;
+  onEstimateChange?: (estimate: QuoteEstimate) => void;
 };
 
 /**
  * Estimador orientativo de inversión.
  * La lógica de cálculo vive en `lib/quote.ts`; este componente solo
  * gestiona la selección del usuario y presenta el resultado.
+ * Los productos se cargan desde Strapi antes de montar el estimador.
  */
-export function QuoteEstimator({ initialProductSlug }: QuoteEstimatorProps) {
+export function QuoteEstimator({ initialProductSlug, onEstimateChange }: QuoteEstimatorProps) {
+  const { data: products, isLoading, error, refetch } = useProducts();
+
+  if (isLoading) {
+    return (
+      <Card
+        className="flex items-center justify-center gap-0 py-24"
+        role="status"
+        aria-label="Cargando equipos"
+      >
+        <IconLoader2 className="size-6 animate-spin text-muted-foreground" />
+      </Card>
+    );
+  }
+
+  if (error || !products) {
+    return (
+      <Card className="gap-0 py-0">
+        <div className="flex flex-col items-center gap-3 p-8 text-center">
+          <p className="text-sm text-muted-foreground">
+            No pudimos cargar los equipos del estimador.
+          </p>
+          <Button variant="outline" size="sm" onClick={refetch}>
+            Reintentar
+          </Button>
+        </div>
+      </Card>
+    );
+  }
+
+  return (
+    <Estimator
+      products={products}
+      initialProductSlug={initialProductSlug}
+      onEstimateChange={onEstimateChange}
+    />
+  );
+}
+
+function Estimator({
+  products,
+  initialProductSlug,
+  onEstimateChange,
+}: QuoteEstimatorProps & { products: Product[] }) {
+  const waterProducts = products.filter((product) => product.category === "medidores");
+  const electricProducts = products.filter((product) => product.category !== "medidores");
+
+  function getProductsForFamily(family: Family): Product[] {
+    return family === "agua" ? waterProducts : electricProducts;
+  }
+
   const initialProduct = products.find((product) => product.slug === initialProductSlug);
   const initialFamily: Family =
     initialProduct && initialProduct.category !== "medidores" ? "electrica" : "agua";
@@ -68,6 +125,20 @@ export function QuoteEstimator({ initialProductSlug }: QuoteEstimatorProps) {
   );
 
   const volumeTier = getVolumeTier(parsedQuantity);
+
+  useEffect(() => {
+    if (!selectedProduct) return;
+    onEstimateChange?.({
+      productSlug: selectedProduct.slug,
+      productName: selectedProduct.name,
+      quantity: parsedQuantity,
+      unitPrice: selectedProduct.price,
+      installationPrice: selectedInstallation.pricePerUnit,
+      discountRate: breakdown.discountRate,
+      total: breakdown.total,
+    });
+  }, [selectedProduct, parsedQuantity, selectedInstallation, breakdown, onEstimateChange]);
+
   const discountLabel =
     breakdown.discountRate > 0
       ? `Descuento por volumen (${Math.round(breakdown.discountRate * 100)}%)`

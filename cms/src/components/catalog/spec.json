@@ -1,0 +1,1 @@
+{"collectionName": "components_catalog_specs", "info": {"displayName": "Especificación", "icon": "list", "description": "Par etiqueta/valor de ficha técnica"}, "options": {}, "attributes": {"label": {"type": "string", "required": true}, "value": {"type": "string", "required": true}}}

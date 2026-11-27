@@ -77,8 +77,11 @@ const CookiesPage = lazy(() =>
  * y pie; la ruta final captura cualquier URL desconocida.
  */
 export default function App() {
+  // BASE_URL termina en "/" y React Router espera un basename sin ella.
+  const basename = import.meta.env.BASE_URL.replace(/\/$/, "");
+
   return (
-    <BrowserRouter>
+    <BrowserRouter basename={basename}>
       <Routes>
         <Route element={<SiteLayout />}>
           <Route index element={<HomePage />} />

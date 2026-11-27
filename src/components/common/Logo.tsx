@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import { cn } from "cn";
+import { asset } from "@/lib/asset";
 
 type LogoProps = {
   className?: string;
@@ -19,7 +20,7 @@ export function Logo({ className, inverted = false }: LogoProps) {
     >
       <span className="inline-flex rounded-xl bg-white p-1.5 shadow-sm ring-1 ring-black/5">
         <img
-          src="/images/logo-mark.png"
+          src={asset("/images/logo-mark.png")}
           alt=""
           width={512}
           height={512}

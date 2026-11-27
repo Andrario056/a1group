@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import { IconCheck, IconCircleCheck, IconShieldCheck } from "@tabler/icons-react";
 import { Button } from "@/components/ui/button";
@@ -8,7 +9,9 @@ import { CtaBand } from "@/components/sections/CtaBand";
 import { PageHero } from "@/components/sections/PageHero";
 import { QuoteEstimator } from "@/components/sections/QuoteEstimator";
 import { SupportCard } from "@/components/sections/SupportCard";
-import { formatPrice, getProductBySlug } from "@/content/catalogo";
+import { formatPrice } from "@/content/catalogo";
+import { useProduct } from "@/hooks/useCatalog";
+import type { QuoteEstimate } from "@/lib/quote";
 import { site } from "@/content/site";
 
 const heroStats = [
@@ -42,7 +45,8 @@ function resolveDefaultService(
 export function CotizarPage() {
   const [searchParams] = useSearchParams();
   const productSlug = searchParams.get("producto");
-  const product = productSlug ? getProductBySlug(productSlug) : undefined;
+  const { data: product } = useProduct(productSlug ?? undefined);
+  const [estimate, setEstimate] = useState<QuoteEstimate | undefined>(undefined);
   const defaultService = resolveDefaultService(searchParams.get("servicio"), Boolean(product));
 
   return (
@@ -88,7 +92,11 @@ export function CotizarPage() {
             </Card>
           )}
 
-          <QuoteEstimator key={product?.slug ?? "default"} initialProductSlug={product?.slug} />
+          <QuoteEstimator
+            key={product?.slug ?? "default"}
+            initialProductSlug={product?.slug}
+            onEstimateChange={setEstimate}
+          />
         </div>
       </section>
 
@@ -97,6 +105,7 @@ export function CotizarPage() {
           <div className="grid items-start gap-6 lg:grid-cols-[1.45fr_0.85fr]">
             <QuoteForm
               defaultService={defaultService}
+              estimate={estimate}
               title="Solicitud de cotización e inspección"
               description="Completa los datos y el equipo técnico coordinará una visita para evaluar tu inmueble."
             />

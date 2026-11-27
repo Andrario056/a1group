@@ -2,14 +2,16 @@ import { Link } from "react-router-dom";
 import { IconArrowUpRight } from "@tabler/icons-react";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { formatPrice, getCategoryBySlug, type Product } from "@/content/catalogo";
+import { formatPrice, type Product } from "@/content/catalogo";
+import { useCategories } from "@/hooks/useCatalog";
 
 /**
  * Tarjeta de producto reutilizada por el catálogo, las categorías
  * y los productos relacionados.
  */
 export function ProductCard({ product }: { product: Product }) {
-  const category = getCategoryBySlug(product.category);
+  const { data: categories } = useCategories();
+  const category = categories?.find((item) => item.slug === product.category);
 
   return (
     <Card className="card-lift group h-full gap-0 overflow-hidden py-0">

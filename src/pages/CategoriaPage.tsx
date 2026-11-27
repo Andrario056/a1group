@@ -2,10 +2,11 @@ import { Link, Navigate, useParams } from "react-router-dom";
 import { IconArrowUpRight } from "@tabler/icons-react";
 import { Button } from "@/components/ui/button";
 import { ProductCard } from "@/components/catalog/ProductCard";
+import { CatalogBoundary } from "@/components/catalog/CatalogBoundary";
 import { Seo } from "@/components/common/Seo";
 import { CtaBand } from "@/components/sections/CtaBand";
 import { PageHero } from "@/components/sections/PageHero";
-import { categories, getCategoryBySlug, getProductsByCategory } from "@/content/catalogo";
+import { useCategories, useProducts } from "@/hooks/useCatalog";
 
 /**
  * Listado de productos de una categoría concreta.
@@ -13,14 +14,39 @@ import { categories, getCategoryBySlug, getProductsByCategory } from "@/content/
  */
 export function CategoriaPage() {
   const { categoria } = useParams<{ categoria: string }>();
-  const category = categoria ? getCategoryBySlug(categoria) : undefined;
+  const {
+    data: categories,
+    isLoading: categoriesLoading,
+    error: categoriesError,
+    refetch: refetchCategories,
+  } = useCategories();
+  const {
+    data: products,
+    isLoading: productsLoading,
+    error: productsError,
+    refetch: refetchProducts,
+  } = useProducts();
 
+  if (categoriesLoading || productsLoading || categoriesError || productsError) {
+    return (
+      <CatalogBoundary
+        isLoading={categoriesLoading || productsLoading}
+        error={categoriesError ?? productsError}
+        onRetry={() => {
+          refetchCategories();
+          refetchProducts();
+        }}
+      />
+    );
+  }
+
+  const category = categories?.find((item) => item.slug === categoria);
   if (!category) {
     return <Navigate to="/catalogo" replace />;
   }
 
-  const categoryProducts = getProductsByCategory(category.slug);
-  const otherCategories = categories.filter((item) => item.slug !== category.slug);
+  const categoryProducts = (products ?? []).filter((product) => product.category === category.slug);
+  const otherCategories = (categories ?? []).filter((item) => item.slug !== category.slug);
   const Icon = category.icon;
 
   return (

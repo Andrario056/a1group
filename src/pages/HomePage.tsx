@@ -18,6 +18,7 @@ import { PageHero } from "@/components/sections/PageHero";
 import { SectionHeader } from "@/components/sections/SectionHeader";
 import { SocialFeed } from "@/components/sections/SocialFeed";
 import { site, stats } from "@/content/site";
+import { asset } from "@/lib/asset";
 
 /** Ventajas que diferencian el acompañamiento de A1 Group. */
 const advantages = [
@@ -133,7 +134,7 @@ export function HomePage() {
           <div className="relative">
             <div className="overflow-hidden rounded-2xl border border-border/70 bg-card p-2 shadow-sm">
               <img
-                src="/images/hero-medidor.jpg"
+                src={asset("/images/hero-medidor.jpg")}
                 alt="Medidor inteligente SISA instalado en un condominio"
                 className="aspect-[4/3] w-full rounded-xl object-cover"
                 loading="eager"
@@ -185,7 +186,7 @@ export function HomePage() {
                 "Recarga prepago sin morosidad",
                 "Protección de la cisterna común",
               ]}
-              image="/images/sisa-terminal.jpg"
+              image={asset("/images/sisa-terminal.jpg")}
               href="/sisa"
               cta="Explorar SISA"
             />
@@ -199,7 +200,7 @@ export function HomePage() {
                 "Instalación y puesta en marcha",
                 "Mantenimiento y repuestos",
               ]}
-              image="/images/tablero-electrico.jpg"
+              image={asset("/images/tablero-electrico.jpg")}
               href="/soluciones-electricas"
               cta="Ver soluciones eléctricas"
             />

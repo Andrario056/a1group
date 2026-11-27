@@ -10,6 +10,7 @@ import { SectionHeader } from "@/components/sections/SectionHeader";
 import { SocialFeed } from "@/components/sections/SocialFeed";
 import { empresa } from "@/content/empresa";
 import { coverageZones } from "@/content/site";
+import { asset } from "@/lib/asset";
 
 const approach = [
   "Escuchamos a la administración y revisamos el estado real del inmueble.",
@@ -55,7 +56,7 @@ export function EmpresaPage() {
         media={
           <div className="overflow-hidden rounded-2xl border border-border/70 bg-card p-2 shadow-sm">
             <img
-              src="/images/equipo.jpg"
+              src={asset("/images/equipo.jpg")}
               alt="Equipo de A1 Group en una reunión de trabajo"
               className="aspect-[4/3] w-full rounded-xl object-cover"
               loading="eager"
@@ -115,7 +116,7 @@ export function EmpresaPage() {
         <div className="container-page grid gap-10 lg:grid-cols-[1fr_0.95fr] lg:items-center">
           <div className="order-2 overflow-hidden rounded-2xl border border-border/70 bg-card p-2 shadow-sm lg:order-1">
             <img
-              src="/images/reunion.jpg"
+              src={asset("/images/reunion.jpg")}
               alt="Reunión de planificación de proyectos de A1 Group"
               className="aspect-[4/3] w-full rounded-xl object-cover"
               loading="lazy"
@@ -167,7 +168,7 @@ export function EmpresaPage() {
             </div>
             <div className="overflow-hidden rounded-2xl border border-border/70 bg-card p-2 shadow-sm">
               <img
-                src="/images/margarita-bahia.jpg"
+                src={asset("/images/margarita-bahia.jpg")}
                 alt="Vista aérea de la bahía de Isla de Margarita, sede operativa de A1 Group"
                 className="aspect-[4/3] w-full rounded-xl object-cover"
                 loading="lazy"

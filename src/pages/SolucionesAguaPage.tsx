@@ -7,7 +7,9 @@ import { Seo } from "@/components/common/Seo";
 import { CtaBand } from "@/components/sections/CtaBand";
 import { PageHero } from "@/components/sections/PageHero";
 import { SectionHeader } from "@/components/sections/SectionHeader";
-import { sisa } from "@/content/soluciones";
+import { CatalogBoundary } from "@/components/catalog/CatalogBoundary";
+import { useService } from "@/hooks/useCatalog";
+import { asset } from "@/lib/asset";
 
 const heroStats = [
   { value: "100%", label: "Equidad en el cobro" },
@@ -20,6 +22,12 @@ const heroStats = [
  * y los beneficios para la comunidad.
  */
 export function SolucionesAguaPage() {
+  const { data: sisa, isLoading, error, refetch } = useService("sisa");
+
+  if (isLoading || error || !sisa) {
+    return <CatalogBoundary isLoading={isLoading} error={error} onRetry={refetch} />;
+  }
+
   return (
     <>
       <Seo
@@ -54,7 +62,7 @@ export function SolucionesAguaPage() {
           <div className="relative">
             <div className="overflow-hidden rounded-2xl border border-border/70 bg-[#f6f8fa] p-2 shadow-sm dark:bg-muted">
               <img
-                src="/images/producto-medidor-sisa.jpg"
+                src={asset("/images/producto-medidor-sisa.jpg")}
                 alt="Medidor inteligente SISA con pantalla de consumo y válvula integrada"
                 className="aspect-[4/3] w-full rounded-xl object-contain"
                 loading="eager"
@@ -96,7 +104,7 @@ export function SolucionesAguaPage() {
           <div className="grid gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:items-center">
             <div className="overflow-hidden rounded-2xl border border-border/70 bg-card p-2 shadow-sm">
               <img
-                src="/images/sistema-bombeo.jpg"
+                src={asset("/images/sistema-bombeo.jpg")}
                 alt="Sistema de bombeo y medición de agua en un condominio"
                 className="aspect-[4/3] w-full rounded-xl object-cover"
                 loading="lazy"

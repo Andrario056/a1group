@@ -5,6 +5,7 @@ import {
   IconEngine,
   IconPlug,
 } from "@tabler/icons-react";
+import { asset } from "@/lib/asset";
 
 export type ProductCategory = {
   slug: string;
@@ -41,7 +42,7 @@ export const categories: ProductCategory[] = [
     shortName: "Medidores",
     description: "Medición mecánica y prepago para controlar el consumo por unidad con precisión.",
     icon: IconDroplet,
-    image: "/images/producto-medidor-sisa.jpg",
+    image: asset("/images/producto-medidor-sisa.jpg"),
   },
   {
     slug: "generacion",
@@ -50,7 +51,7 @@ export const categories: ProductCategory[] = [
     description:
       "Equipos portátiles y plantas estacionarias para mantener la operación durante una falla.",
     icon: IconEngine,
-    image: "/images/producto-planta-20kva.jpg",
+    image: asset("/images/producto-planta-20kva.jpg"),
   },
   {
     slug: "inverter",
@@ -59,7 +60,7 @@ export const categories: ProductCategory[] = [
     description:
       "Respaldo silencioso con baterías y transferencia automática para espacios esenciales.",
     icon: IconBatteryCharging,
-    image: "/images/producto-inverter-3kw.jpg",
+    image: asset("/images/producto-inverter-3kw.jpg"),
   },
   {
     slug: "proteccion",
@@ -68,7 +69,7 @@ export const categories: ProductCategory[] = [
     description:
       "Breakers y conmutadores certificados para proteger circuitos y alternar fuentes de energía.",
     icon: IconCircuitResistor,
-    image: "/images/producto-breakers.jpg",
+    image: asset("/images/producto-breakers.jpg"),
   },
   {
     slug: "cableado",
@@ -77,7 +78,7 @@ export const categories: ProductCategory[] = [
     description:
       "Conductores de cobre y accesorios normados para acometidas e instalaciones seguras.",
     icon: IconPlug,
-    image: "/images/producto-cable.jpg",
+    image: asset("/images/producto-cable.jpg"),
   },
 ];
 
@@ -87,7 +88,7 @@ export const products: Product[] = [
     name: "Medidor Inteligente SISA NFC",
     category: "medidores",
     price: 85,
-    image: "/images/producto-medidor-sisa.jpg",
+    image: asset("/images/producto-medidor-sisa.jpg"),
     description:
       "Medidor prepago con tarjeta electrónica y válvula automática. La solución A1 Group para medir y controlar el consumo de agua por apartamento.",
     availability: "Instalación con proyecto",
@@ -111,7 +112,7 @@ export const products: Product[] = [
     name: 'Medidor de Agua 1/2"',
     category: "medidores",
     price: 45,
-    image: "/images/producto-medidor-12.jpg",
+    image: asset("/images/producto-medidor-12.jpg"),
     description:
       "Medidor mecánico de cuerpo metálico para acometidas residenciales. Lectura directa y bajo mantenimiento.",
     availability: "En stock",
@@ -130,7 +131,7 @@ export const products: Product[] = [
     name: 'Medidor de Agua 1" de alto flujo',
     category: "medidores",
     price: 110,
-    image: "/images/producto-medidor-1.jpg",
+    image: asset("/images/producto-medidor-1.jpg"),
     description:
       "Medidor de alto flujo para acometidas generales de edificios, áreas comunes y locales comerciales.",
     availability: "En stock",
@@ -148,7 +149,7 @@ export const products: Product[] = [
     name: "Generador portátil 3.5 kW",
     category: "generacion",
     price: 580,
-    image: "/images/producto-generador-35kw.jpg",
+    image: asset("/images/producto-generador-35kw.jpg"),
     description:
       "Generador a gasolina con arranque eléctrico para dar respuesta inmediata a cortes de energía en hogares y locales.",
     availability: "En stock",
@@ -166,7 +167,7 @@ export const products: Product[] = [
     name: "Planta eléctrica 20 kVA",
     category: "generacion",
     price: 4850,
-    image: "/images/producto-planta-20kva.jpg",
+    image: asset("/images/producto-planta-20kva.jpg"),
     description:
       "Planta estacionaria con cabina insonorizada para condominios, comercios e industrias que necesitan respaldo continuo.",
     availability: "Bajo pedido",
@@ -189,7 +190,7 @@ export const products: Product[] = [
     name: "Sistema inverter 3 kW",
     category: "inverter",
     price: 920,
-    image: "/images/producto-inverter-3kw.jpg",
+    image: asset("/images/producto-inverter-3kw.jpg"),
     description:
       "Inversor de onda pura con cargador integrado y banco de baterías para un respaldo silencioso y sin combustibles.",
     availability: "En stock",
@@ -207,7 +208,7 @@ export const products: Product[] = [
     name: "Breaker termomagnético 2×40 A",
     category: "proteccion",
     price: 18.5,
-    image: "/images/producto-breakers.jpg",
+    image: asset("/images/producto-breakers.jpg"),
     description:
       "Interruptor termomagnético de riel DIN para protección de circuitos residenciales y comerciales.",
     availability: "En stock",
@@ -224,7 +225,7 @@ export const products: Product[] = [
     name: "Transfer breaker automático 63 A",
     category: "proteccion",
     price: 75,
-    image: "/images/producto-transfer.jpg",
+    image: asset("/images/producto-transfer.jpg"),
     description:
       "Conmutador automático que alterna entre la red pública y el sistema de respaldo sin intervención manual.",
     availability: "En stock",
@@ -241,7 +242,7 @@ export const products: Product[] = [
     name: "Cable THHN 10 AWG · rollo 100 m",
     category: "cableado",
     price: 85,
-    image: "/images/producto-cable.jpg",
+    image: asset("/images/producto-cable.jpg"),
     description:
       "Conductor de cobre para acometidas y circuitos de fuerza, con aislamiento THHN para instalaciones normadas.",
     availability: "En stock",

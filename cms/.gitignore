@@ -1,0 +1,18 @@
+# Strapi
+.env
+license.txt
+exports
+*.cache
+dist
+build
+.strapi-updater.json
+.strapi-updater
+
+# Node
+node_modules
+.tmp
+*.log
+
+# Editor
+.idea
+.vscode

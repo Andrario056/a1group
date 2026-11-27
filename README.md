@@ -31,6 +31,35 @@ vp install
 vp dev
 ```
 
+## Despliegue en GitHub Pages
+
+El despliegue es automático con `.github/workflows/deploy.yml`: cada push a
+`master` compila el sitio y lo publica en GitHub Pages.
+
+1. Sube el repositorio a GitHub (rama `master`).
+2. En **Settings → Pages → Build and deployment**, elige **GitHub Actions**
+   como origen.
+3. Si el catálogo y los formularios deben apuntar a servicios reales, crea las
+   variables en **Settings → Secrets and variables → Actions → Variables**:
+   - `VITE_STRAPI_URL`: URL pública del CMS Strapi (HTTPS).
+   - `VITE_API_URL`: URL pública de la API de cotizaciones (HTTPS).
+
+El workflow calcula la base automáticamente: `/<repo>/` para un repositorio de
+proyecto y `/` para uno llamado `<usuario>.github.io`. En local se mantiene
+`/`, o puedes simular Pages con:
+
+```bash
+VITE_BASE=/a1group/ vp build
+vp preview
+```
+
+Los assets de `public/` se resuelven con `asset()` (`src/lib/asset.ts`) para
+respetar esa base. Además se genera `dist/404.html` como fallback para que las
+rutas profundas (`/catalogo`, `/producto/:slug`, etc.) funcionen al recargar.
+
+> Sin `VITE_STRAPI_URL` público, las páginas que consumen el catálogo muestran
+> su estado de error. Configura la variable antes de desplegar en producción.
+
 ## Rutas
 
 | Ruta                                                     | Página                              |

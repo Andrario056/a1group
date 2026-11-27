@@ -1,0 +1,1 @@
+{"collectionName": "components_service_audiences", "info": {"displayName": "Audiencia", "icon": "users", "description": "Tipo de inmueble o cliente objetivo"}, "options": {}, "attributes": {"icon": {"type": "string", "required": true, "default": "building-skyscraper"}, "label": {"type": "string", "required": true}}}

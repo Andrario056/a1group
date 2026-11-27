@@ -10,16 +10,13 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { ProductCard } from "@/components/catalog/ProductCard";
+import { CatalogBoundary } from "@/components/catalog/CatalogBoundary";
 import { Seo } from "@/components/common/Seo";
 import { Breadcrumbs } from "@/components/sections/Breadcrumbs";
 import { CtaBand } from "@/components/sections/CtaBand";
 import { SectionHeader } from "@/components/sections/SectionHeader";
-import {
-  formatPrice,
-  getCategoryBySlug,
-  getProductBySlug,
-  getRelatedProducts,
-} from "@/content/catalogo";
+import { formatPrice } from "@/content/catalogo";
+import { useCategories, useProduct, useProducts } from "@/hooks/useCatalog";
 
 const trustItems = [
   { icon: IconPackage, label: "Despacho coordinado" },
@@ -33,14 +30,24 @@ const trustItems = [
  */
 export function ProductoPage() {
   const { slug } = useParams<{ slug: string }>();
-  const product = slug ? getProductBySlug(slug) : undefined;
+  const { data: product, isLoading, error, refetch } = useProduct(slug);
+  const { data: categories } = useCategories();
+  const { data: allProducts } = useProducts();
+
+  if (isLoading || error) {
+    return <CatalogBoundary isLoading={isLoading} error={error} onRetry={refetch} />;
+  }
 
   if (!product) {
     return <Navigate to="/catalogo" replace />;
   }
 
-  const category = getCategoryBySlug(product.category);
-  const relatedProducts = getRelatedProducts(product);
+  const category = categories?.find((item) => item.slug === product.category);
+  const others = (allProducts ?? []).filter((item) => item.slug !== product.slug);
+  const relatedProducts = [
+    ...others.filter((item) => item.category === product.category),
+    ...others.filter((item) => item.category !== product.category),
+  ].slice(0, 3);
 
   return (
     <>
