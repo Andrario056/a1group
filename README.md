@@ -33,6 +33,8 @@ vp dev
 
 ## Despliegue en GitHub Pages
 
+Sitio publicado: <https://andrario056.github.io/a1group/>
+
 El despliegue es automático con `.github/workflows/deploy.yml`: cada push a
 `master` compila el sitio y lo publica en GitHub Pages.
 
